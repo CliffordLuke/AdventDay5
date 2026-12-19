@@ -23,9 +23,9 @@ document.onkeydown = function (event) {
 
     // c. limit: don't let them leave the void
     if (x < 0) x = 0;
-    if (x > 600) x = 600;
+    if (x > 520) x = 520;
     if (y < 0) y = 0;
-    if (y > 300) y = 300;
+    if (y > 280) y = 280;
 
 
     // d. move: put the cam at the new position
