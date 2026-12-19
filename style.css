@@ -8,7 +8,7 @@ body {
     overflow: hidden;
 }
 
-.item-void {
+.shard-void {
     position: relative;
     width: 90%;
     height: 90%;
@@ -72,6 +72,11 @@ body {
     background-size: 25px;
     background-repeat: no-repeat;
     background-position: center;
+    transition: background-size 0.3s;
+}
+
+.shard.big {
+    background-size: 80px;
 }
 
 #RADIO {
