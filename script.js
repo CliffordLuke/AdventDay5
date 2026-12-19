@@ -35,8 +35,28 @@ document.onkeydown = function (event) {
     // e. check: is the camera on the radio object?
     memoryVoid.className = "memory-void";
 
+    /*
     for (const shard of shards) {
         if (x === shard.offsetLeft && y === shard.offsetTop) {
+            shard.classList.add("big");
+            memoryVoid.classList.add("open-" + shard.id);
+        } else {
+            shard.classList.remove("big");
+        }
+    }
+    */
+
+    const centerX = x + cam.offsetWidth / 2;
+    const centerY = y + cam.offsetHeight / 2;
+
+    for (const shard of shards) {
+        const inside =
+            centerX >= shard.offsetLeft &&
+            centerX <= shard.offsetLeft + shard.offsetWidth &&
+            centerY >= shard.offsetTop &&
+            centerY <= shard.offsetTop + shard.offsetHeight;
+
+        if (inside) {
             shard.classList.add("big");
             memoryVoid.classList.add("open-" + shard.id);
         } else {
