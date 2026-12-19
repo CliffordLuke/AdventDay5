@@ -1,6 +1,6 @@
+const memoryVoid = document.querySelector(".memory-void");
 const shards = document.querySelectorAll(".shard");
-
-const radio = document.querySelector("#RADIO");
+// const radio = document.querySelector("#RADIO");
 
 // 1. grab the glass from the page
 const cam = document.querySelector(".camera");
@@ -23,9 +23,9 @@ document.onkeydown = function (event) {
 
     // c. limit: don't let them leave the void
     if (x < 0) x = 0;
-    if (x > window.innerWidth * 0.9 - 100) x = window.innerWidth * 0.9 - 100;
+    if (x > 600) x = 600;
     if (y < 0) y = 0;
-    if (y > window.innerHeight * 0.9 - 100) y = window.innerHeight * 0.9 - 100;
+    if (y > 300) y = 300;
 
 
     // d. move: put the cam at the new position
@@ -33,11 +33,14 @@ document.onkeydown = function (event) {
     cam.style.top = y + "px";
 
     // e. check: is the camera on the radio object?
+    memoryVoid.className = "memory-void";
+
     for (const shard of shards) {
         if (x === shard.offsetLeft && y === shard.offsetTop) {
             shard.classList.add("big");
+            memoryVoid.classList.add("open-" + shard.id);
         } else {
             shard.classList.remove("big");
         }
-}
+    }
 };

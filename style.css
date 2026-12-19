@@ -8,10 +8,19 @@ body {
     overflow: hidden;
 }
 
+
+
+.memory-void,
+.shard-void {
+    transition: transform 0.6s;
+}
+
+
+
 .shard-void {
     position: relative;
-    width: 90%;
-    height: 90%;
+    width: 700px;
+    height: 400px;
     border: 4px solid black;
     background: #111111;
     z-index: 1;
@@ -19,8 +28,8 @@ body {
 
 .memory-void {
     position: relative;
-    width: 100vw;
-    height: 100vh;
+    width: 708px;
+    height: 408px;
 }
 
 .memory-panel {
@@ -29,7 +38,7 @@ body {
     width: 300px;
     height: 150px;
     border: 3px solid green;
-    background: #cccccc;
+    background: #555555;
     z-index: 0;
 }
 
@@ -102,4 +111,25 @@ body {
 #MESSAGE {
     top: 280px;
     left: 560px;
+}
+
+
+#RADIO-PANEL {
+    top: 8px;
+    left: 50%;
+    width: 460px;
+    height: 180px;
+    margin-left: -230px;
+    transition: transform 0.6s 0.4s;
+}
+
+
+
+.memory-void.open-RADIO {
+    transform: translateY(100px);
+    transition: transform 0.6s 0.4s;
+}
+.memory-void.open-RADIO #RADIO-PANEL {
+    transform: translateY(-100%);
+    transition: transform 0.6s 0.4s;
 }
