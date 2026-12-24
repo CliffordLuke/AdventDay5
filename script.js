@@ -1,23 +1,28 @@
-// 1. grab the glass from the page
 const shards = document.querySelectorAll(".shard");
 const cam = document.querySelector(".camera");
-
 const scanTxt = document.querySelector(".scan-text");
 
 const flash = document.querySelector(".flash");
 const panels = document.querySelectorAll(".memory-panel");
-    
-// 2. remember where the glass is (x and y)
-let x = 0;
-let y = 0;
+
+
 
 let scanShard = null;
 let scanTimer;
 let panelOpen = false;
 let scanProgress = 0;
 
+const resetTimers = new Map();
 
-// e. check: is the camera on the radio object?
+
+
+// remember where the camera is (x and y)
+let x = 0;
+let y = 0;
+
+
+
+// check if camera is on a shard
 function getTarget() {
     const centerX = x + cam.offsetWidth / 2;
     const centerY = y + cam.offsetHeight / 2;
@@ -30,16 +35,51 @@ function getTarget() {
     );
 }
 
+// scan shard
 function updateShard() {
     const target = getTarget();
 
+    if (target === scanShard) return;
+
+    /*
     shards.forEach(shard => {
         shard.classList.toggle("big", shard === target);
     });
+    */
 
-    if (target === scanShard) return;
-    
+
+
+    //camera left shard
+    const prevShard = scanShard;
+
     clearTimeout(scanTimer);
+
+   
+
+    //reset scanned shard if camera leaves
+    if (prevShard && prevShard.classList.contains("scanned")) {
+        const resetTimer = setTimeout(() => {
+            if (getTarget() !== prevShard) {
+                prevShard.classList.remove("scanned");
+            }
+
+            resetTimers.delete(prevShard);
+        }, 3000);
+
+        resetTimers.set(prevShard, resetTimer);
+    }
+
+
+
+    //cancel reset if camera comes back
+    if (target && resetTimers.has(target)) {
+        clearTimeout(resetTimers.get(target));
+        resetTimers.delete(target);
+    }
+
+
+    // text
+
     scanShard = target;
     scanProgress = 0;
 
@@ -55,6 +95,8 @@ function updateShard() {
 
     scanTxt.textContent = "Identifying...";
 
+
+
     scanTimer = setTimeout(() => {
         if (getTarget() === target) {
             target.classList.add("scanned");
@@ -63,6 +105,8 @@ function updateShard() {
     }, 5000);
 }
 
+
+// remove blur while scanning
 function scan() {
     if (scanShard && !scanShard.classList.contains("scanned")) {
         scanProgress += 0.0015;
@@ -76,9 +120,22 @@ function scan() {
         const image = shard.querySelector(".shard-image");
 
     if (shard === scanShard) {
-        image.style.filter = `blur(${12 - (12 * scanProgress)}px)`;
+
+        //disable transition when scanning
+        image.style.transition = "none";
+
+        if(shard.classList.contains("scanned")) {
+            image.style.filter = "blur(0px)";
+
+        } else {
+
+        image.style.filter = `blur(${12 - (12 * scanProgress)}px)`;            
+        }
+
     } else if (
+
         !shard.classList.contains("scanned")) {
+            image.style.transition = "";
             image.style.filter = "blur(12px)";
         }
     });
@@ -90,8 +147,10 @@ scan();
 
 
 
-// 3. when a key is pressed...
+// when a key is pressed...
 document.addEventListener("keydown", function (event) {
+
+    // close panel (ESC)
     if (event.key === "Escape" && panelOpen) {
         panels.forEach(panel => {
             panel.classList.remove("active");
@@ -104,24 +163,26 @@ document.addEventListener("keydown", function (event) {
     }
 
 
-    // a. ignore keys that aren't arrows
+    // ignore keys that aren't arrows or if a panel is open
     if (panelOpen) return;
     if (!event.key.includes("Arrow")) return;
 
     event.preventDefault();
 
-    // b. update: change x and y
+
+    // update: change x and y
     if (event.key === "ArrowLeft") x -= 10;
     if (event.key === "ArrowRight") x += 10;
     if (event.key === "ArrowUp") y -= 10;
     if (event.key === "ArrowDown") y += 10;
 
-    // c. limit: don't let them leave the void
+
+    // limit: don't let camera leave the void
     x = Math.max(0, Math.min(x, 520));
     y = Math.max(0, Math.min(y, 280));
 
 
-    // d. move: put the cam at the new position
+    // move: put the cam at the new position
     cam.style.left = x + "px";
     cam.style.top = y + "px";
 
@@ -130,7 +191,7 @@ document.addEventListener("keydown", function (event) {
 
 
 
-//panels
+//open panel when clicked
 document.addEventListener("click", function () {
     if (panelOpen) return;
     if (!scanShard) return;

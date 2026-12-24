@@ -59,14 +59,14 @@ body {
     z-index: 100;
 }
 .flash.active {
-    animation: flash 0.3s ease;
+    animation: flash 1s ease;
 }
 
 @keyframes flash {
     0% {
         opacity: 0;
     }
-    30% {
+    5% {
         opacity: 1;
     }
     100% {
@@ -135,6 +135,8 @@ body {
     background-position: center;
     background-repeat: no-repeat;
     z-index: 1;    
+    filter: blur(12px);
+    transition: filter 2s ease;
 }
 
 .shard-crystal {
