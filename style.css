@@ -10,27 +10,24 @@ body {
 
 
 
-.memory-void,
-.shard-void {
-    transition: transform 0.6s;
-}
-
-
-
-.shard-void {
-    position: relative;
-    width: 700px;
-    height: 400px;
-    border: 4px solid black;
-    background: #111111;
-    z-index: 1;
-}
-
 .memory-void {
     position: relative;
-    width: 708px;
-    height: 408px;
+    width: 85vw;
+    height: 85vh;
 }
+
+.shard-void {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 4px solid #000;
+    background: #111111;
+    z-index: -1;
+    overflow: hidden;
+}
+
+
 
 .memory-panel {
     position: fixed;
@@ -74,12 +71,14 @@ body {
     }
 }
 
+
+
 .camera {
     position: absolute;
     top: 0;
     left: 0;
-    width: 180px;
-    height: 120px;
+    width: 26%;
+    height: 30%;
 
     background:
     linear-gradient(white, white) left top / 20px 2px,
@@ -119,14 +118,14 @@ body {
 
 .shard {
     position: absolute;
-    width: 80px;
-    height: 80px;
+    width: 11.5%;
+    aspect-ratio: 1;
 }
 
 .shard-image {
     position: absolute;
-    width: 42px;
-    height: 42px;
+    width: 52.5%;
+    height: 52.5%;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -143,7 +142,7 @@ body {
     position: absolute;
     width: 100%;
     height: 100%;
-    background-size: 100px;
+    background-size: 125%;
     background-position: center;
     background-repeat: no-repeat;
     background-image: url('/Assets/shard.png');
@@ -152,34 +151,34 @@ body {
 }
 
 .shard.big .shard-crystal {
-    background-size: 120px;
+    background-size: 150%;
 }
 
 
 
 #RADIO {
-    top: 40px;
-    left: 40px;
+    top: 10%;
+    left: 6%;
 }
 
 #SPOTLIGHT {
-    top: 280px;
-    left: 40px;
+    top: 70%;
+    left: 23%;
 }
 
 #PREPARATION {
-    top: 160px;
-    left: 310px;
+    top: 30%;
+    left: 44%;
 }
 
 #PHOTOS {
-    top: 40px;
-    left: 560px;
+    top: 10%;
+    left: 80%;
 }
 
 #MESSAGE {
-    top: 280px;
-    left: 560px;
+    top: 65%;
+    left: 75%;
 }
 
 
@@ -200,4 +199,26 @@ body {
 
 #SHUTTER[hidden] {
     display: none;
+}
+
+
+
+.scan-overlay {
+    position: absolute;
+    bottom: 3%;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.scan-text {
+    color: #fff;
+    font-size: 1.2vh;
+    font-family: Arial, Helvetica, sans-serif;
+    letter-spacing: 3px;
+    text-align: center;
 }

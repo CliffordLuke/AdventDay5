@@ -41,12 +41,6 @@ function updateShard() {
 
     if (target === scanShard) return;
 
-    /*
-    shards.forEach(shard => {
-        shard.classList.toggle("big", shard === target);
-    });
-    */
-
 
 
     //camera left shard
@@ -178,8 +172,8 @@ document.addEventListener("keydown", function (event) {
 
 
     // limit: don't let camera leave the void
-    x = Math.max(0, Math.min(x, 520));
-    y = Math.max(0, Math.min(y, 280));
+    x = Math.max(0, Math.min(x, cam.parentElement.clientWidth - cam.offsetWidth));
+    y = Math.max(0, Math.min(y, cam.parentElement.clientHeight - cam.offsetHeight));
 
 
     // move: put the cam at the new position
