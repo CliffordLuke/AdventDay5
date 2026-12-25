@@ -83,7 +83,7 @@ function updateShard() {
     }
 
     if (target.classList.contains("scanned")) {
-        scanTxt.textContent = "Click";
+        scanTxt.textContent = "Click to open memory fragment";
         return;
     }
 
@@ -119,24 +119,24 @@ function scan() {
     shards.forEach (shard => {
         const image = shard.querySelector(".shard-image");
 
-    if (shard === scanShard) {
+        if (shard === scanShard) {
 
-        //disable transition when scanning
-        image.style.transition = "none";
+            //disable transition when scanning
+            image.style.transition = "none";
 
-        if(shard.classList.contains("scanned")) {
-            image.style.filter = "blur(0px)";
+            if(shard.classList.contains("scanned")) {
+                image.style.filter = "blur(0px)";
 
-        } else {
+            } else {
 
-        image.style.filter = `blur(${12 - (12 * scanProgress)}px)`;            
-        }
+            image.style.filter = `blur(${12 - (12 * scanProgress)}px)`;            
+            }
 
-    } else if (
+        } else if (
 
-        !shard.classList.contains("scanned")) {
-            image.style.transition = "";
-            image.style.filter = "blur(12px)";
+            !shard.classList.contains("scanned")) {
+                image.style.transition = "";
+                image.style.filter = "blur(12px)";
         }
     });
 
@@ -157,7 +157,7 @@ document.addEventListener("keydown", function (event) {
     });
 
     panelOpen = false;
-    scanTxt.textContent = "Click";
+    scanTxt.textContent = "Click to open memory fragment";
 
     return;
     }
