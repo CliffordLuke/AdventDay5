@@ -78,7 +78,7 @@ function updateShard() {
     scanProgress = 0;
 
     if (!target) {
-        scanTxt.textContent = "Move using Arrow Keys";
+        scanTxt.textContent = "No memory fragment in frame";
         return;
     }
 
@@ -87,14 +87,20 @@ function updateShard() {
         return;
     }
 
-    scanTxt.textContent = "Identifying...";
+    scanTxt.textContent = "Identifying memory fragment...";
 
 
 
     scanTimer = setTimeout(() => {
         if (getTarget() === target) {
             target.classList.add("scanned");
-            scanTxt.textContent = "Click";
+            scanTxt.textContent = "Memory fragment identified";
+
+            scanTimer = setTimeout (() => {
+                if (getTarget() === target) {
+                    scanTxt.textContent = "Click to open memory fragment"
+                }
+            }, 2000)
         }
     }, 5000);
 }

@@ -14,6 +14,7 @@ body {
     position: relative;
     width: 85vw;
     height: 85vh;
+    background: #242424;
 }
 
 .shard-void {
@@ -122,14 +123,14 @@ body {
     aspect-ratio: 1;
 }
 
+
 .shard-image {
     position: absolute;
-    width: 52.5%;
-    height: 52.5%;
+    width: 150%;
+    height: 150%;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background-image: url(/Assets/adventsock-placeholder.png);
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
@@ -137,46 +138,58 @@ body {
     filter: blur(12px);
     transition: filter 2s ease;
 }
+#BIKE .shard-image  {
+    background-image: url(./Assets/BIKE.png);
+}
+#NATURE .shard-image  {
+    background-image: url(./Assets/NATURE.png);
+}
+#CITY .shard-image  {
+    background-image: url(./Assets/CITY.png);
+}
+#RUINS .shard-image  {
+    background-image: url(./Assets/RUINS.png);
+}
+#FOSSILS .shard-image  {
+    background-image: url(./Assets/FOSSILS.png);
+}
 
 .shard-crystal {
     position: absolute;
-    width: 100%;
-    height: 100%;
-    background-size: 125%;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-image: url('/Assets/shard.png');
+    width: 150%;
+    height: 150%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-image: url(./Assets/shard.png);
     transition: background-size 0.3s;
     z-index: 2;
-}
-
-.shard.big .shard-crystal {
-    background-size: 150%;
+    background-size: contain;
 }
 
 
 
-#RADIO {
+#NATURE {
     top: 10%;
     left: 6%;
 }
 
-#SPOTLIGHT {
+#BIKE {
     top: 70%;
     left: 23%;
 }
 
-#PREPARATION {
+#FOSSILS {
     top: 30%;
     left: 44%;
 }
 
-#PHOTOS {
+#RUINS {
     top: 10%;
     left: 80%;
 }
 
-#MESSAGE {
+#CITY {
     top: 65%;
     left: 75%;
 }
@@ -205,7 +218,7 @@ body {
 
 .scan-overlay {
     position: absolute;
-    bottom: 3%;
+    top: 3%;
     left: 0;
     width: 100%;
     display: flex;
@@ -217,8 +230,60 @@ body {
 
 .scan-text {
     color: #fff;
-    font-size: 1.2vh;
+    font-size: 2vh;
     font-family: Arial, Helvetica, sans-serif;
     letter-spacing: 3px;
     text-align: center;
+}
+
+
+
+.gallery {
+    width: 85%;
+    height: 85%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    color: #fff;
+    overflow-y: auto;
+}
+
+.gallery h1 {
+    font-size: 5vh;
+    letter-spacing: 8px;
+    font-weight: normal;
+}
+
+.photo {
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+}
+
+.story {
+    max-width: 80%;
+    font-size: 2vh;
+    line-height: 1.8;
+    text-align: center;
+    color: #ccc;
+}
+
+.photo-collection {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+.photo-collection img {
+    width: 100%;
+    height: 50%;
+    object-fit: contain;
+}
+
+.esc {
+    position: absolute;
+    font-size: 2vh;
+    color: #fff;
+    top: 0;
 }
